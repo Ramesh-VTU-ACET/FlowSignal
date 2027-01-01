@@ -1,0 +1,13 @@
+{
+  "name": "flowsignal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A blocker-first agile sprint board for small engineering teams",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

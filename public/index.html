@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FlowSignal helps engineering teams surface sprint blockers early and agree on a clear next action." />
+    <title>FlowSignal — Sprint flow, without the guesswork</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="FlowSignal home"><span class="brand-icon" aria-hidden="true">f<span>.</span></span><span>flowsignal<small>TEAM FLOW, MADE VISIBLE</small></span></a>
+      <div class="topbar-right"><span class="workspace-label"><i></i> NORTHSTAR ENGINEERING <b>DEMO</b></span><span class="top-divider"></span><span class="avatar" aria-label="Demo workspace">NE</span></div>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-mark">SPRINT OPERATIONS</span><span class="eyebrow-divider">/</span><span id="sprint-date-range">LOADING SPRINT</span></div>
+          <div class="title-row"><div><h1 id="sprint-name">Sprint board</h1><p id="sprint-goal">Loading your team's sprint goal...</p></div><button class="primary-button" id="new-item-button" type="button"><span>＋</span> Add work item</button></div>
+        </div>
+      </section>
+
+      <section class="sprint-summary" aria-label="Sprint progress">
+        <div class="sprint-goal-tag"><span class="target-icon">◎</span><span><small>SPRINT GOAL</small><strong id="sprint-goal-short">—</strong></span></div>
+        <div class="progress-block"><div class="progress-label"><span>COMMITTED WORK COMPLETE</span><strong id="progress-value">0%</strong></div><progress id="sprint-progress" max="100" value="0">0%</progress></div>
+        <span class="sprint-days" id="sprint-days">—</span>
+      </section>
+
+      <section class="signal-banner" id="signal-banner" aria-live="polite">
+        <span class="signal-symbol">↗</span><span class="signal-copy"><strong id="signal-title">Checking team flow...</strong><small id="signal-description">Looking for long-lived blockers and work that has stopped moving.</small></span><span class="signal-count" id="signal-count">—</span>
+      </section>
+
+      <section class="metric-row" aria-label="Sprint flow metrics">
+        <article class="metric-card"><span class="metric-label">COMMITTED POINTS</span><strong id="metric-planned">—</strong><small>points in active sprint</small><span class="metric-mark mark-lilac">▤</span></article>
+        <article class="metric-card"><span class="metric-label">DONE</span><strong id="metric-done">—</strong><small id="metric-done-caption">points completed</small><span class="metric-mark mark-mint">✓</span></article>
+        <article class="metric-card"><span class="metric-label">ACTIVE WIP</span><strong id="metric-wip">—</strong><small>in progress + review</small><span class="metric-mark mark-blue">↗</span></article>
+        <article class="metric-card metric-alert"><span class="metric-label">BLOCKED ≥ 24H</span><strong id="metric-blocked">—</strong><small>needs a next-step owner</small><span class="metric-mark mark-coral">!</span></article>
+      </section>
+
+      <section class="board-section" aria-label="Agile sprint board">
+        <div class="board-toolbar">
+          <div class="board-title"><div><span class="section-kicker">SPRINT WORKFLOW</span><h2>One team, one shared view</h2></div><span class="board-total" id="item-total">— ITEMS</span></div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="board-search" type="search" placeholder="Find work..." aria-label="Search work items" /><kbd>Ctrl / ⌘ K</kbd></label>
+        </div>
+        <div class="board-scroll">
+          <div class="board-columns">
+            <section class="board-column" data-column="backlog" aria-labelledby="heading-backlog"><header class="column-heading"><span class="column-dot dot-backlog"></span><h3 id="heading-backlog">Backlog</h3><span class="column-count" id="count-backlog">0</span></header><div class="card-list" id="cards-backlog"></div></section>
+            <section class="board-column" data-column="in-progress" aria-labelledby="heading-progress"><header class="column-heading"><span class="column-dot dot-progress"></span><h3 id="heading-progress">In progress</h3><span class="column-count" id="count-in-progress">0</span></header><div class="card-list" id="cards-in-progress"></div></section>
+            <section class="board-column blocked-column" data-column="blocked" aria-labelledby="heading-blocked"><header class="column-heading"><span class="column-dot dot-blocked"></span><h3 id="heading-blocked">Blocked</h3><span class="column-count" id="count-blocked">0</span></header><div class="card-list" id="cards-blocked"></div></section>
+            <section class="board-column" data-column="review" aria-labelledby="heading-review"><header class="column-heading"><span class="column-dot dot-review"></span><h3 id="heading-review">In review</h3><span class="column-count" id="count-review">0</span></header><div class="card-list" id="cards-review"></div></section>
+            <section class="board-column" data-column="done" aria-labelledby="heading-done"><header class="column-heading"><span class="column-dot dot-done"></span><h3 id="heading-done">Done</h3><span class="column-count" id="count-done">0</span></header><div class="card-list" id="cards-done"></div></section>
+          </div>
+        </div>
+      </section>
+
+      <section class="agile-note" aria-label="Daily agile check-in">
+        <span class="agile-icon">↻</span><div><span class="section-kicker">A BETTER DAILY CHECK-IN</span><p><strong>What moved?</strong> <i>→</i> <strong>What is blocked?</strong> <i>→</i> <strong>What is the next unblock action?</strong></p></div><small>FOLLOW THE WORK<br />NOT THE PERSON</small>
+      </section>
+
+      <footer class="page-footer"><span>FLOWSIGNAL <i>·</i> AGILE FLOW TOOLKIT</span><span>DEMO WORKSPACE <i>·</i> LOCAL SERVER STORAGE</span></footer>
+    </main>
+
+    <dialog class="app-dialog" id="create-dialog" aria-labelledby="create-title">
+      <form id="create-form">
+        <div class="dialog-top"><div><span class="section-kicker">SPRINT BACKLOG</span><h2 id="create-title">Add a work item</h2><p>Keep it small, clear, and ready for the team to pick up.</p></div><button class="icon-button" type="button" data-close-dialog aria-label="Close dialog">×</button></div>
+        <label class="form-field">Title<input name="title" type="text" maxlength="90" required placeholder="e.g. Add retry guidance to API responses" /></label>
+        <label class="form-field">Short description<textarea name="summary" rows="3" maxlength="240" required placeholder="What outcome does this work item deliver?"></textarea></label>
+        <div class="form-row">
+          <label class="form-field">Owner<input name="owner" type="text" maxlength="40" required placeholder="Name or team" /></label>
+          <label class="form-field">Type<select name="type"><option value="story">Story</option><option value="bug">Bug</option><option value="chore">Chore</option></select></label>
+          <label class="form-field">Points<select name="points"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>8</option><option>13</option></select></label>
+        </div>
+        <p class="form-error" id="create-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Cancel</button><button class="primary-button" type="submit">Add to backlog <span>→</span></button></div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog" id="block-dialog" aria-labelledby="block-title">
+      <form id="block-form">
+        <div class="dialog-top"><div><span class="section-kicker">UNBLOCK THE WORK</span><h2 id="block-title">Make the blocker actionable</h2><p id="block-item-title">Capture the constraint and a concrete next step. This is a team signal, not a performance score.</p></div><button class="icon-button" type="button" data-close-dialog aria-label="Close dialog">×</button></div>
+        <input type="hidden" name="itemId" />
+        <label class="form-field">What is blocked?<textarea name="blockerNote" rows="3" maxlength="180" required placeholder="Describe the dependency, decision, or environment issue."></textarea></label>
+        <label class="form-field">Next action and owner<textarea name="nextAction" rows="2" maxlength="180" required placeholder="One small action and who will help move it."></textarea></label>
+        <p class="form-error" id="block-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Cancel</button><button class="primary-button" type="submit">Save blocker <span>→</span></button></div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
